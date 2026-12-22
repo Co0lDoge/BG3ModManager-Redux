@@ -11,6 +11,18 @@ namespace Redux.Core.Tests;
 
 public sealed class OverrideOrderFileServiceTests
 {
+	public void HoldingFolderIsSiblingOfModsFolder()
+	{
+		var modsPath = Path.Combine(Path.GetTempPath(), "BG3SiblingTest", "Mods");
+		var holdingPath = OverrideOrderFileService.GetHoldingFolder(modsPath);
+		var expected = Path.Combine(Path.GetTempPath(), "BG3SiblingTest", OverrideOrderFileService.HoldingFolderName);
+		RegressionAssert.Equal(expected, holdingPath);
+		RegressionAssert.Equal(Path.GetDirectoryName(Path.GetFullPath(modsPath)), Path.GetDirectoryName(holdingPath));
+		RegressionAssert.Equal(expected, OverrideOrderFileService.GetHoldingFolder(modsPath + Path.DirectorySeparatorChar));
+		RegressionAssert.Throws<ArgumentException>(() => OverrideOrderFileService.GetHoldingFolder(""));
+		RegressionAssert.Throws<ArgumentException>(() => OverrideOrderFileService.GetHoldingFolder(Path.GetPathRoot(modsPath)));
+	}
+
 	public void PureOverridesUseSelectionWhileMixedOverridesFollowActiveMods()
 	{
 		var pure = new DivinityModData { UUID = "pure", FilePath = "Pure.pak", IsForceLoaded = true };

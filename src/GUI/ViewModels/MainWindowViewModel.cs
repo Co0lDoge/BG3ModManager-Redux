@@ -3695,8 +3695,10 @@ public class MainWindowViewModel : BaseHistoryViewModel, IActivatableViewModel, 
 			cancelTokenSource = GetCancellationToken(int.MaxValue);
 			await IncreaseMainProgressValueAsync(taskStepAmount);
 		}
-		var heldOverrideFolder = DivinityApp.GetAppDirectory("Data", "OverrideOrderHolding");
-		if (Directory.Exists(heldOverrideFolder))
+		var heldOverrideFolder = String.IsNullOrWhiteSpace(PathwayData.AppDataModsPath)
+			? null
+			: OverrideOrderFileService.GetHoldingFolder(PathwayData.AppDataModsPath);
+		if (!String.IsNullOrWhiteSpace(heldOverrideFolder) && Directory.Exists(heldOverrideFolder))
 		{
 			await SetMainProgressTextAsync("Loading inactive Override mods...");
 			heldOverrideResults = await RunTask(
@@ -11888,15 +11890,16 @@ public class MainWindowViewModel : BaseHistoryViewModel, IActivatableViewModel, 
 
 	private OverrideOrderFileService CreateOverrideOrderFileService() => new(
 		PathwayData.AppDataModsPath,
-		DivinityApp.GetAppDirectory("Data", "OverrideOrderHolding"));
+		OverrideOrderFileService.GetHoldingFolder(PathwayData.AppDataModsPath));
 
 	private bool IsInstalledOverridePath(string path) => !String.IsNullOrWhiteSpace(path)
 		&& String.Equals(Path.GetDirectoryName(Path.GetFullPath(path)),
 			Path.GetFullPath(PathwayData.AppDataModsPath), StringComparison.OrdinalIgnoreCase);
 
-	private static bool IsHeldOverridePath(string path) => !String.IsNullOrWhiteSpace(path)
+	private bool IsHeldOverridePath(string path) => !String.IsNullOrWhiteSpace(path)
+		&& !String.IsNullOrWhiteSpace(PathwayData.AppDataModsPath)
 		&& String.Equals(Path.GetDirectoryName(Path.GetFullPath(path)),
-			DivinityApp.GetAppDirectory("Data", "OverrideOrderHolding"), StringComparison.OrdinalIgnoreCase);
+			OverrideOrderFileService.GetHoldingFolder(PathwayData.AppDataModsPath), StringComparison.OrdinalIgnoreCase);
 
 	private string[] CurrentOverridePaths() => mods.Items
 		.Where(mod => mod.IsForceLoaded && !String.IsNullOrWhiteSpace(mod.FilePath))

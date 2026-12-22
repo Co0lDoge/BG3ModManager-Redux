@@ -239,6 +239,7 @@ internal static class Program
 			(nameof(markdownLinks.MarkdownLinksRejectNonWebTargetsEvenWhenExecutedDirectly), markdownLinks.MarkdownLinksRejectNonWebTargetsEvenWhenExecutedDirectly),
 			(nameof(inactiveOrder.RestartRestoresInactiveAndOverrideOrganizationIntoLiveSettings), inactiveOrder.RestartRestoresInactiveAndOverrideOrganizationIntoLiveSettings),
 			(nameof(loadOrderWorkflow.RefreshKeepsSelectedProfileInsteadOfForcingPublic), loadOrderWorkflow.RefreshKeepsSelectedProfileInsteadOfForcingPublic),
+			(nameof(overrideOrders.HoldingFolderIsSiblingOfModsFolder), overrideOrders.HoldingFolderIsSiblingOfModsFolder),
 			(nameof(overrideOrders.OptInOrderRoundTripsIncludingAnEmptySelection), overrideOrders.OptInOrderRoundTripsIncludingAnEmptySelection),
 			(nameof(overrideOrders.PureOverridesUseSelectionWhileMixedOverridesFollowActiveMods), overrideOrders.PureOverridesUseSelectionWhileMixedOverridesFollowActiveMods),
 			(nameof(overrideOrders.ReviewedSwitchHoldsAndRestoresOnlySelectedPakFiles), overrideOrders.ReviewedSwitchHoldsAndRestoresOnlySelectedPakFiles),

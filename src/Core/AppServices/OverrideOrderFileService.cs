@@ -5,6 +5,18 @@ namespace DivinityModManager.AppServices;
 /// <summary>Moves only reviewed Override PAKs between BG3's Mods folder and Redux's holding folder.</summary>
 public sealed class OverrideOrderFileService
 {
+	public const string HoldingFolderName = "OverrideOrderHolding";
+
+	public static string GetHoldingFolder(string modsFolder)
+	{
+		if (String.IsNullOrWhiteSpace(modsFolder))
+			throw new ArgumentException("The Mods folder path is required to locate the Override holding folder.", nameof(modsFolder));
+		var fullModsPath = Path.TrimEndingDirectorySeparator(Path.GetFullPath(modsFolder));
+		var parent = Path.GetDirectoryName(fullModsPath)
+			?? throw new ArgumentException("The Mods folder must have a parent directory for the Override holding folder.", nameof(modsFolder));
+		return Path.Combine(parent, HoldingFolderName);
+	}
+
 	public sealed record DuplicateConflict(string FileName, string ModsPath, string HeldPath);
 	public sealed class DuplicateConflictException(IReadOnlyList<DuplicateConflict> conflicts)
 		: IOException("Override copies exist in both folders: " + String.Join(", ", conflicts.Select(item => item.FileName))

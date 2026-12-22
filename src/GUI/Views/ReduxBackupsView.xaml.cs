@@ -77,6 +77,7 @@ public partial class ReduxBackupsView : UserControl
 		if (includeMods)
 		{
 			scopes.Add(new("Mods", Path.GetFullPath(_main.PathwayData.AppDataModsPath)));
+			scopes.Add(new("HeldOverrides", OverrideOrderFileService.GetHoldingFolder(_main.PathwayData.AppDataModsPath)));
 			scopes.Add(new("Profiles", Path.GetFullPath(_main.PathwayData.AppDataProfilesPath), true));
 		}
 		return scopes.ToArray();
